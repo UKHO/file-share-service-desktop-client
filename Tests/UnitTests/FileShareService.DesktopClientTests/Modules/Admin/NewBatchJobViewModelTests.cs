@@ -729,7 +729,7 @@ namespace FileShareService.DesktopClientTests.Modules.Admin
 
             Assert.AreEqual("Create new Batch 123", vm.DisplayName);            
 
-            A.CallTo(() => fakeFileShareApiAdminClient.Search(A<string>.Ignored, A<int?>.Ignored, A<int?>.Ignored)).Returns(new BatchSearchResponse() { Total = 0 });
+            A.CallTo(() => fakeFileShareApiAdminClient.Search("businessUnit eq 'TestBU1' and $batch(BatchAttribute1) eq 'Value1'", A<int?>.Ignored, A<int?>.Ignored)).Returns(new BatchSearchResponse() { Total = 0 });
             A.CallTo(() => fakeMessageBoxService.ShowMessageBox(A<string>.Ignored, A<string>.Ignored, A<MessageBoxButton>.Ignored, A<MessageBoxImage>.Ignored)).Returns(MessageBoxResult.Yes);
             A.CallTo(() => fakeFileShareApiAdminClient.CreateBatchAsync(A<BatchModel>.Ignored, CancellationToken.None)).Returns(new Result<IBatchHandle>() { IsSuccess = true, Data = fakeBatchHandle });
             A.CallTo(() => fakeFileShareApiAdminClient.AddFileToBatch(A<IBatchHandle>.Ignored, A<Stream>.Ignored, A<string>.Ignored, A<string>.Ignored, CancellationToken.None, A<KeyValuePair<string, string>>.Ignored)).Returns(new Result<AddFileToBatchResponse> { IsSuccess = true });
@@ -1068,6 +1068,7 @@ namespace FileShareService.DesktopClientTests.Modules.Admin
 
             var executeTask = vm.OnExecuteCommand();
             Assert.IsTrue(vm.IsCommitting);
+            A.CallTo(() => fakeFileShareApiAdminClient.Search("businessUnit eq 'TestBU1' and $batch(BatchAttribute1) eq 'Value1'", A<int?>.Ignored, A<int?>.Ignored)).MustHaveHappened();
             A.CallTo(() => fakeFileShareApiAdminClient.CreateBatchAsync(A<BatchModel>.Ignored, CancellationToken.None)).MustHaveHappened();
         }
 

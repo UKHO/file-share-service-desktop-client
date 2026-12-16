@@ -565,7 +565,7 @@ namespace UKHO.FileShareService.DesktopClient.Modules.Admin.JobViewModels
         {
             var queryBuilder = new StringBuilder();
 
-            queryBuilder.Append($"businessunit eq '{BusinessUnit}'");
+            queryBuilder.Append($"businessUnit eq '{BusinessUnit}'");
 
             if (Attributes != null && Attributes.Any())
             {
